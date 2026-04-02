@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPD Project | Digital Skills Academy</title>
+  <link rel="shortcut icon" href="spd_flier.png" type="image/x-icon">
+  <style>
+    :root {
+      --primary: #0f172a;
+      --secondary: #1e293b;
+      --accent: #16a34a;
+      --accent-dark: #15803d;
+      --gold: #f59e0b;
+      --light: #f8fafc;
+      --muted: #64748b;
+      --white: #ffffff;
+      --card: rgba(255, 255, 255, 0.92);
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+      --radius: 18px;
+      --radius-sm: 12px;
+      --max-width: 1200px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 30%, #ffffff 100%);
+      color: var(--primary);
+      line-height: 1.6;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(92%, var(--max-width));
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      margin-bottom: 0.7rem;
+      text-align: center;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--muted);
+      max-width: 700px;
+      margin: 0 auto 2.5rem;
+    }
+
+    /* NAVBAR */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    .navbar {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .logo {
+      display: flex;
+      flex-direction: column;
+      color: var(--white);
+    }
+
+    .logo h2 {
+      font-size: 1.2rem;
+      letter-spacing: 0.3px;
+    }
+
+    .logo span {
+      font-size: 0.8rem;
+      color: #cbd5e1;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+    }
+
+    .nav-links a {
+      color: var(--white);
+      font-size: 0.95rem;
+      transition: 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: #86efac;
+    }
+
+    .nav-btn {
+      background: var(--accent);
+      color: var(--white);
+      padding: 0.8rem 1rem;
+      border-radius: 999px;
+      font-weight: bold;
+    }
+
+    .nav-btn:hover {
+      background: var(--accent-dark);
+      color: var(--white);
+    }
+
+    .menu-btn {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .menu-btn span {
+      width: 26px;
+      height: 3px;
+      background: var(--white);
+      border-radius: 5px;
+      transition: 0.3s ease;
+    }
+
+    /* HERO */
+    .hero {
+      padding: 5rem 0 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .hero-text h1 {
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+
+    .hero-text p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      margin-bottom: 1.5rem;
+      max-width: 620px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.95rem 1.3rem;
+      border-radius: 999px;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+      transition: 0.25s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--white);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--secondary);
+      color: var(--secondary);
+    }
+
+    .btn-outline:hover {
+      background: var(--secondary);
+      color: var(--white);
+    }
+
+    .hero-points {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .hero-points span {
+      background: #e2e8f0;
+      color: #0f172a;
+      padding: 0.55rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+    }
+
+    .hero-card {
+      background: linear-gradient(160deg, #0f172a, #1d4ed8);
+      color: var(--white);
+      border-radius: 28px;
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      position: relative;
+      min-height: 420px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .hero-card .tag {
+      background: rgba(255,255,255,0.14);
+      padding: 0.45rem 0.8rem;
+      width: fit-content;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero-card h3 {
+      font-size: 1.7rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .hero-mini {
+      background: rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 1rem;
+      min-height: 95px;
+    }
+
+    .hero-mini strong {
+      display: block;
+      font-size: 1.2rem;
+      margin-bottom: 0.3rem;
+    }
+
+    /* FEATURES */
+    .features {
+      padding: 2rem 0 4rem;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+
+    .feature-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 1.2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .feature-card h4 {
+      margin-bottom: 0.5rem;
+    }
+
+    .feature-card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* COURSES */
+    .courses {
+      padding: 4rem 0;
+    }
+
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.3rem;
+    }
+
+    .course-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid #e2e8f0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .course-top {
+      padding: 1.3rem;
+      background: linear-gradient(135deg, #dbeafe, #eff6ff);
+    }
+
+    .course-top h3 {
+      margin-bottom: 0.4rem;
+      font-size: 1.15rem;
+    }
+
+    .course-top p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .course-body {
+      padding: 1.3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      flex: 1;
+    }
+
+    .course-list {
+      list-style: none;
+      display: grid;
+      gap: 0.45rem;
+      color: #334155;
+      font-size: 0.95rem;
+    }
+
+    .course-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      font-size: 0.93rem;
+    }
+
+    .price {
+      color: var(--accent-dark);
+      font-weight: bold;
+      font-size: 1.15rem;
+    }
+
+    .course-actions {
+      display: flex;
+      gap: 0.7rem;
+      flex-wrap: wrap;
+    }
+
+    .course-actions button {
+      flex: 1;
+      min-width: 120px;
+    }
+
+    /* REGISTRATION */
+    .registration {
+      padding: 4rem 0;
+    }
+
+    .register-wrap {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .register-info,
+    .register-form {
+      background: var(--white);
+      border-radius: 22px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .register-info h3,
+    .register-form h3 {
+      margin-bottom: 0.8rem;
+    }
+
+    .register-info p {
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    .info-list {
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .info-item {
+      background: #f8fafc;
+      border-left: 4px solid var(--accent);
+      padding: 0.9rem 1rem;
+      border-radius: 10px;
+    }
+
+    form {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    label {
+      font-size: 0.92rem;
+      font-weight: bold;
+      color: #1e293b;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 0.95rem 1rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      outline: none;
+      font-size: 0.96rem;
+      background: #fff;
+      transition: 0.25s ease;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 110px;
+    }
+
+    .form-note {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* INSTRUCTORS */
+    .instructors {
+      padding: 4rem 0;
+      background: linear-gradient(180deg, #f8fafc, #eef2ff);
+    }
+
+    .instructor-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+    }
+
+    .instructor-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .avatar {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1d4ed8, #16a34a);
+      color: var(--white);
+      display: grid;
+      place-items: center;
+      font-size: 1.4rem;
+      font-weight: bold;
+      margin: 0 auto 1rem;
+    }
+
+    .instructor-card h4 {
+      margin-bottom: 0.35rem;
+    }
+
+    .instructor-role {
+      color: var(--gold);
+      font-weight: bold;
+      margin-bottom: 0.7rem;
+      font-size: 0.92rem;
+    }
+
+    .instructor-card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* CTA */
+    .final-cta {
+      padding: 4rem 0;
+    }
+
+    .cta-box {
+      background: linear-gradient(135deg, #0f172a, #1e3a8a, #16a34a);
+      border-radius: 28px;
+      padding: 2.2rem;
+      color: var(--white);
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .cta-box h2 {
+      font-size: 2rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .cta-box p {
+      max-width: 700px;
+      margin: 0 auto 1.3rem;
+      color: #e2e8f0;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #020617;
+      color: #cbd5e1;
+      padding: 2rem 0;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .footer-grid h4 {
+      color: var(--white);
+      margin-bottom: 0.7rem;
+    }
+
+    .footer-grid p,
+    .footer-grid li {
+      font-size: 0.95rem;
+      color: #cbd5e1;
+    }
+
+    .footer-grid ul {
+      list-style: none;
+      display: grid;
+      gap: 0.45rem;
+    }
+
+    .copyright {
+      margin-top: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 1rem;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #94a3b8;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 992px) {
+      .hero-grid,
+      .register-wrap,
+      .feature-grid,
+      .course-grid,
+      .instructor-grid,
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .feature-grid .feature-card:last-child {
+        grid-column: span 2;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .menu-btn {
+        display: flex;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 72px;
+        right: 4%;
+        width: min(260px, 92%);
+        background: #0f172a;
+        border-radius: 16px;
+        padding: 1rem;
+        flex-direction: column;
+        align-items: flex-start;
+        display: none;
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .hero-grid,
+      .feature-grid,
+      .course-grid,
+      .register-wrap,
+      .instructor-grid,
+      .footer-grid,
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .feature-grid .feature-card:last-child {
+        grid-column: span 1;
+      }
+
+      .hero {
+        padding-top: 3.5rem;
+      }
+
+      .hero-card {
+        min-height: auto;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .section-title {
+        font-size: 1.7rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container navbar">
+      <div class="logo">
+        <h2>SPD Project</h2>
+        <span>Digital Skills & Academic Support</span>
+      </div>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#courses">Courses</a>
+        <a href="#register">Register</a>
+        <a href="#instructors">Authors</a>
+        <a href="#contact">Contact</a>
+        <a href="#register" class="nav-btn">Get Started</a>
+      </nav>
+
+      <div class="menu-btn" id="menuBtn">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <h1>Learn useful digital and academic skills in a professional way</h1>
+        <p>
+          Register for practical courses, improve your knowledge, and get guided
+          support from trusted instructors. From computer basics to frontend
+          development, Python, and key academic subjects, this platform helps
+          students learn with clarity and direction.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#register" class="btn btn-primary">Get Started</a>
+          <a href="#courses" class="btn btn-outline">View Courses</a>
+        </div>
+
+        <div class="hero-points">
+          <span>Practical Learning</span>
+          <span>Affordable Fees</span>
+          <span>WhatsApp Payment Flow</span>
+          <span>Student Friendly</span>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div>
+          <div class="tag">Educative • Professional • Cool</div>
+          <h3>Build skills that matter</h3>
+          <p>
+            Learn office tools, web development, Python, system installation,
+            and academic support courses in one place.
+          </p>
+        </div>
+
+        <div class="hero-mini-grid">
+          <div class="hero-mini">
+            <strong>5+</strong>
+            Available Course Tracks
+          </div>
+          <div class="hero-mini">
+            <strong>₦3k - ₦5k</strong>
+            Affordable registration
+          </div>
+          <div class="hero-mini">
+            <strong>1 Month / 8 Weeks</strong>
+            Flexible durations
+          </div>
+          <div class="hero-mini">
+            <strong>WhatsApp</strong>
+            Easy payment direction
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="container">
+      <div class="feature-grid">
+        <div class="feature-card">
+          <h4>Career Relevant Skills</h4>
+          <p>Courses are selected to build real digital and academic strength for students.</p>
+        </div>
+        <div class="feature-card">
+          <h4>Simple Registration</h4>
+          <p>Fill the form, choose a course, and proceed directly to WhatsApp for payment details.</p>
+        </div>
+        <div class="feature-card">
+          <h4>Professional Tutors</h4>
+          <p>Learn from instructors with clear focus in tech and academic support.</p>
+        </div>
+        <div class="feature-card">
+          <h4>Student Friendly Pricing</h4>
+          <p>Affordable options designed for learners who want value without stress.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="courses" id="courses">
+    <div class="container">
+      <h2 class="section-title">Available Courses</h2>
+      <p class="section-subtitle">
+        Explore our available programs. Select the one that matches your goal and continue to registration.
+      </p>
+
+      <div class="course-grid">
+        <div class="course-card">
+          <div class="course-top">
+            <h3>Computer Basics</h3>
+            <p>Solid foundation for beginners and students.</p>
+          </div>
+          <div class="course-body">
+            <ul class="course-list">
+              <li>• MS Word</li>
+              <li>• Excel</li>
+              <li>• PowerPoint</li>
+              <li>• Typing Skills</li>
+            </ul>
+            <div class="course-meta">
+              <span><strong>Duration:</strong> 1 Month</span>
+              <span class="price">₦3,000</span>
+            </div>
+            <div class="course-actions">
+              <button class="btn btn-primary quick-pay" data-course="Computer Basics" data-price="3000" data-duration="1 Month">Pay on WhatsApp</button>
+              <button class="btn btn-outline select-course" data-course="Computer Basics">Register</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <div class="course-top">
+            <h3>Frontend Development</h3>
+            <p>Learn how to build websites from scratch.</p>
+          </div>
+          <div class="course-body">
+            <ul class="course-list">
+              <li>• HTML</li>
+              <li>• CSS</li>
+              <li>• JavaScript</li>
+            </ul>
+            <div class="course-meta">
+              <span><strong>Duration:</strong> 8 Weeks</span>
+              <span class="price">₦5,000</span>
+            </div>
+            <div class="course-actions">
+              <button class="btn btn-primary quick-pay" data-course="Frontend Development" data-price="5000" data-duration="8 Weeks">Pay on WhatsApp</button>
+              <button class="btn btn-outline select-course" data-course="Frontend Development">Register</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <div class="course-top">
+            <h3>System Installation</h3>
+            <p>Practical system setup and troubleshooting support.</p>
+          </div>
+          <div class="course-body">
+            <ul class="course-list">
+              <li>• System Installation</li>
+              <li>• Troubleshooting</li>
+              <li>• System Activation</li>
+              <li>• Office Setup</li>
+            </ul>
+            <div class="course-meta">
+              <span><strong>Duration:</strong> 1 Month</span>
+              <span class="price">₦5,000</span>
+            </div>
+            <div class="course-actions">
+              <button class="btn btn-primary quick-pay" data-course="System Installation" data-price="5000" data-duration="1 Month">Pay on WhatsApp</button>
+              <button class="btn btn-outline select-course" data-course="System Installation">Register</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <div class="course-top">
+            <h3>Physics, Math, Statistics & AI</h3>
+            <p>Academic support for important student courses.</p>
+          </div>
+          <div class="course-body">
+            <ul class="course-list">
+              <li>• PHY 102</li>
+              <li>• MTH 102</li>
+              <li>• STA 112</li>
+              <li>• AI</li>
+            </ul>
+            <div class="course-meta">
+              <span><strong>Duration:</strong> Monthly</span>
+              <span class="price">₦3,000</span>
+            </div>
+            <div class="course-actions">
+              <button class="btn btn-primary quick-pay" data-course="Physics, Math, COS 102 & AI" data-price="3000" data-duration="Monthly">Pay on WhatsApp</button>
+              <button class="btn btn-outline select-course" data-course="Physics, Math, COS 102 & AI">Register</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <div class="course-top">
+            <h3>Python Programming</h3>
+            <p>Learn Python from beginner level to practical use.</p>
+          </div>
+          <div class="course-body">
+            <ul class="course-list">
+              <li>• Python Syntax</li>
+              <li>• Logic Building</li>
+              <li>• Functions</li>
+              <li>• Project Practice</li>
+            </ul>
+            <div class="course-meta">
+              <span><strong>Duration:</strong> 8 Weeks</span>
+              <span class="price">₦5,000</span>
+            </div>
+            <div class="course-actions">
+              <button class="btn btn-primary quick-pay" data-course="Python Programming" data-price="5000" data-duration="8 Weeks">Pay on WhatsApp</button>
+              <button class="btn btn-outline select-course" data-course="Python Programming">Register</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <div class="course-top">
+            <h3>Why Students Choose Us</h3>
+            <p>A learning setup built for progress and simplicity.</p>
+          </div>
+          <div class="course-body">
+            <ul class="course-list">
+              <li>• Affordable training</li>
+              <li>• Clear course structure</li>
+              <li>• Beginner-friendly support</li>
+              <li>• Easy payment direction</li>
+            </ul>
+            <div class="course-meta">
+              <span><strong>Support:</strong> WhatsApp Guided</span>
+              <span class="price">Easy Access</span>
+            </div>
+            <div class="course-actions">
+              <a href="#register" class="btn btn-primary">Start Registration</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="registration" id="register">
+    <div class="container">
+      <h2 class="section-title">Student Registration</h2>
+      <p class="section-subtitle">
+        Fill this form and continue to WhatsApp for payment details and confirmation.
+      </p>
+
+      <div class="register-wrap">
+        <div class="register-info">
+          <h3>How it works</h3>
+          <p>The registration process is simple and direct.</p>
+
+          <div class="info-list">
+            <div class="info-item"><strong>Step 1:</strong> Enter your details correctly.</div>
+            <div class="info-item"><strong>Step 2:</strong> Choose your preferred course.</div>
+            <div class="info-item"><strong>Step 3:</strong> Click proceed to WhatsApp.</div>
+            <div class="info-item"><strong>Step 4:</strong> Receive payment details and complete your registration.</div>
+          </div>
+        </div>
+
+        <div class="register-form">
+          <h3>Register Now</h3>
+
+          <form id="registrationForm">
+            <div class="form-row">
+              <div class="input-group">
+                <label for="fullName">Full Name</label>
+                <input type="text" id="fullName" placeholder="Enter your full name" required>
+              </div>
+
+              <div class="input-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" placeholder="Enter your phone number" required>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="input-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" placeholder="Enter your email">
+              </div>
+
+              <div class="input-group">
+                <label for="level">Student Level / Class</label>
+                <input type="text" id="level" placeholder="Example: 100 Level / SS2">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="input-group">
+                <label for="course">Select Course</label>
+                <select id="course" required>
+                  <option value="">Choose a course</option>
+                  <option value="Computer Basics|3000|1 Month">Computer Basics - ₦3,000 - 1 Month</option>
+                  <option value="Frontend Development|5000|8 Weeks">Frontend Development - ₦5,000 - 8 Weeks</option>
+                  <option value="System Installation|5000|1 Month">System Installation - ₦5,000 - 1 Month</option>
+                  <option value="Physics, Math, COS 102 & AI|3000|Monthly">Physics, Math, COS 102 & AI - ₦3,000 - Monthly</option>
+                  <option value="Python Programming|5000|8 Weeks">Python Programming - ₦5,000 - 8 Weeks</option>
+                </select>
+              </div>
+
+              <div class="input-group">
+                <label for="location">Location</label>
+                <input type="text" id="location" placeholder="Enter your location">
+              </div>
+            </div>
+
+            <div class="input-group">
+              <label for="message">Additional Note</label>
+              <textarea id="message" placeholder="Any extra information you want to add"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Proceed to WhatsApp Payment</button>
+            <p class="form-note">You will be redirected to WhatsApp with your registration details.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="instructors" id="instructors">
+    <div class="container">
+      <h2 class="section-title">Course Authors / Instructors</h2>
+      <p class="section-subtitle">
+        Meet the people guiding students through these courses.
+      </p>
+
+      <div class="instructor-grid">
+        <div class="instructor-card">
+          <div class="avatar">DA</div>
+          <h4>David Anthony</h4>
+          <div class="instructor-role">Tech Instructor</div>
+          <p>
+            Focused on practical teaching with clear guidance in computer basics
+            and digital skill development.
+          </p>
+        </div>
+
+        <div class="instructor-card">
+          <div class="avatar">SJ</div>
+          <h4>Sani John</h4>
+          <div class="instructor-role">Systems & Tech Tutor</div>
+          <p>
+            Provides support in system installation, troubleshooting, and
+            digital technology learning.
+          </p>
+        </div>
+
+        <div class="instructor-card">
+          <div class="avatar">PM</div>
+          <h4>Pius Mathias</h4>
+          <div class="instructor-role">Academic Instructor</div>
+          <p>
+            Supports students in mathematics, physics, and related academic
+            courses with clarity and structure.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="final-cta" id="contact">
+    <div class="container">
+      <div class="cta-box">
+        <h2>Ready to begin your learning journey?</h2>
+        <p>
+          Register now, choose your preferred course, and continue to WhatsApp
+          for payment details and quick enrollment support.
+        </p>
+        <a href="#register" class="btn btn-primary">Start Registration</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>SPD Project</h4>
+          <p>
+            A student-focused training platform for digital skills, academic
+            support, and practical learning opportunities.
+          </p>
+        </div>
+
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#courses">Courses</a></li>
+            <li><a href="#register">Register</a></li>
+            <li><a href="#instructors">Authors</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li>WhatsApp Registration Available</li>
+            <li>Email support can be added</li>
+            <li>Student-friendly assistance</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="copyright">
+        © 2026 SPD Project. Designed for student course registration.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+
+    menuBtn.addEventListener("click", () => {
+      navLinks.classList.toggle("active");
+    });
+
+    document.querySelectorAll(".nav-links a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("active");
+      });
+    });
+
+    const courseSelect = document.getElementById("course");
+
+    document.querySelectorAll(".select-course").forEach(button => {
+      button.addEventListener("click", () => {
+        const course = button.dataset.course;
+        const options = [...courseSelect.options];
+        const match = options.find(option => option.value.startsWith(course + "|"));
+        if (match) {
+          courseSelect.value = match.value;
+        }
+        document.getElementById("register").scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    const WHATSAPP_NUMBER = "2348165626567"; // replace with your real number
+
+    document.querySelectorAll(".quick-pay").forEach(button => {
+      button.addEventListener("click", () => {
+        const course = button.dataset.course;
+        const price = button.dataset.price;
+        const duration = button.dataset.duration;
+
+        const text = `Hello, I want to register for a course.%0A%0ACourse: ${course}%0APrice: ₦${price}%0ADuration: ${duration}%0A%0APlease send me payment details.`;
+        window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, "_blank");
+      });
+    });
+
+    document.getElementById("registrationForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const fullName = document.getElementById("fullName").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const level = document.getElementById("level").value.trim();
+      const location = document.getElementById("location").value.trim();
+      const extraMessage = document.getElementById("message").value.trim();
+      const courseValue = document.getElementById("course").value;
+
+      if (!courseValue) {
+        alert("Please select a course.");
+        return;
+      }
+
+      const [courseName, price, duration] = courseValue.split("|");
+
+      const message = `Hello, I want to register for a course.%0A%0A`
+        + `Full Name: ${fullName}%0A`
+        + `Phone: ${phone}%0A`
+        + `Email: ${email || "Not provided"}%0A`
+        + `Level/Class: ${level || "Not provided"}%0A`
+        + `Location: ${location || "Not provided"}%0A`
+        + `Selected Course: ${courseName}%0A`
+        + `Price: ₦${price}%0A`
+        + `Duration: ${duration}%0A`
+        + `Additional Note: ${extraMessage || "None"}%0A%0A`
+        + `Please send payment details.`;
+
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`, "_blank");
+    });
+  </script>
+</body>
+</html>
